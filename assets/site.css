@@ -129,8 +129,9 @@ ul{margin:0;padding:0;list-style:none}
 a.mcard .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .mcard .ko{display:inline-block;margin-left:8px;color:var(--ink-2);font-size:13px;font-weight:400}
 .mcard .focus{margin-top:2px;font-size:14px}
-.alumni-list .row{display:grid;grid-template-columns:80px 100px 60px minmax(0,1fr);gap:16px;padding:10px 0}
+.alumni-list .row{display:grid;grid-template-columns:80px 190px 60px minmax(0,1fr);gap:16px;padding:10px 0}
 .alumni-list .who{font-weight:700}
+.alumni-list .who .ko{margin-left:6px;color:var(--ink-2);font-size:13px;font-weight:400}
 
 /* Research */
 .topic{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 48px;padding:32px 0 48px;border-top:2px solid var(--red);scroll-margin-top:16px}
@@ -269,8 +270,7 @@ a.news-row:hover .title{text-decoration-thickness:2px}
   .member-grid,.year-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
   .mcard .ko{display:block;margin:0}
   .alumni-list .row{grid-template-columns:auto auto 1fr;gap:0 12px}
-  .alumni-list .who .ko{margin-left:6px;color:var(--ink-2);font-size:13px;font-weight:400}
-.alumni-list .now{grid-column:1/-1}
+  .alumni-list .now{grid-column:1/-1}
   .tally .tgroup,.year-band{grid-template-columns:minmax(0,1fr)}
   .tally .gdesc{grid-column:1}
   .pub{grid-template-columns:minmax(0,1fr);gap:4px}
