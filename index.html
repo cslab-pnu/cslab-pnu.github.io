@@ -15,9 +15,9 @@
 
 <main class="home-main">
   <h1 class="sr-only">부산대학교 컴퓨터보안연구실</h1>
-  <p class="lede">컴퓨팅 시스템에 존재하는 다양한 위협으로부터 시스템을 보호하는 연구를 합니다. 컴퓨터 아키텍처, 컴파일러, 운영체제를 바탕으로 웹, 블록체인, 딥러닝, 로봇, 사물인터넷까지 다룹니다.</p>
+  <p class="lede">컴퓨팅 시스템에 존재하는 다양한 위협으로부터 시스템을 보호하는 연구를 합니다. 컴퓨터 아키텍처, 컴파일러, 운영체제를 바탕으로 웹, 온디바이스 AI, 로봇, 사물인터넷까지 다룹니다.</p>
 
-  <button class="recruit" id="recruit-open" type="button"><strong>2026 대학원, 학부 연구원을 모집합니다.</strong> 연구 장학금과 생활 보조금, 개인 PC를 지원합니다. <span>자세히 보기</span></button>
+  <button class="recruit" id="recruit-open" type="button"><strong>2026 대학원생, 학부연구생을 모집합니다.</strong> 연구 장학금과 생활 보조금, 개인 PC를 지원합니다. <span>자세히 보기</span></button>
 
   <section class="hero-news">
     <h2>새 소식</h2>
@@ -34,22 +34,23 @@
   <section>
     <h2>연구 분야</h2>
     <div class="topics">
-      <div><h3><a href="research.html#r01">하드웨어 기반 시스템 보안</a></h3><p>상용 ARM 프로세서의 보안 기능을 컴파일러, 운영체제 기술과 결합해 임베디드 기기의 메모리 안전성과 제어흐름 무결성을 낮은 오버헤드로 지킵니다.</p></div>
-      <div><h3><a href="research.html#r02">보안을 위한 아키텍처 설계</a></h3><p>RISC-V 명령어 집합을 확장해 메모리 격리, 태그드 메모리 같은 보안 기능을 직접 설계하고 FPGA에서 동작시킵니다.</p></div>
-      <div><h3><a href="research.html#r03">응용 플랫폼 보안</a></h3><p>WebAssembly 런타임, ROS 2 로봇, 스마트 컨트랙트, 머신러닝 프레임워크의 특성과 위협을 분석해 각 플랫폼에 맞는 방어 기법을 만듭니다.</p></div>
+      <div><h3><a href="research.html#memory-safety">Memory Safety</a></h3><p>메모리 오류를 찾아내고, 이를 악용한 제어흐름 탈취를 적은 부담으로 막습니다.</p></div>
+      <div><h3><a href="research.html#in-process-isolation">In-Process Isolation</a></h3><p>한 프로세스 안에서 신뢰할 수 없는 코드와 안전하지 않은 코드를 나누어 피해가 번지지 않게 합니다.</p></div>
+      <div><h3><a href="research.html#physical-ai-security">Physical AI Security</a></h3><p>로봇과 기기에서 직접 실행되는 AI를 모델 추론부터 통신까지 보호합니다.</p></div>
+      <div><h3><a href="research.html#secure-processor-architecture">Secure Processor Architecture</a></h3><p>필요한 보안 기능을 RISC-V에 직접 설계하고 FPGA에서 검증합니다.</p></div>
     </div>
   </section>
 
   <section class="recent-papers">
     <h2>최근 학회 논문</h2>
     <ul class="rows">
-      <li><b>DATE 2027</b><a href="publications.html#pub-001">TEMPO: Compiler-Synthesized Spatial–Temporal Protection for CPU–NPU Inference on MCUs</a></li>
-      <li><b>ATC 2026</b><a href="publications.html#pub-003">SubSan: Efficient Memory Error Detection via Subtraction Checks</a></li>
-      <li><b>ACSAC 2026</b><a href="publications.html#pub-004">WallaVy: Defending C++ Virtual-Call Hijacking in WebAssembly with Multi-Memory</a></li>
-      <li><b>ESORICS 2026</b><a href="publications.html#pub-005">Mind the Gap: In-Process Isolation for Safe Rust in WebAssembly</a></li>
-      <li><b>USENIX Security 2026</b><a href="publications.html#pub-006">XCFI: Comprehensive Control-Flow Integrity for Arm TrustZone-M</a></li>
-      <li><b>ACSAC 2025</b><a href="publications.html#pub-011">SMORE: Practical Redzone-Based Stack Memory Error Detection Mechanism for Embedded Systems</a></li>
-      <li><b>ACSAC 2025</b><a href="publications.html#pub-012">ELK: Effective Lock-and-Key Technique for Temporal Memory Safety on Embedded Devices in ARMv8-M</a></li>
+      <li><b>DATE '27</b><a href="publications.html#pub-001">TEMPO: Compiler-Synthesized Spatial–Temporal Protection for CPU–NPU Inference on MCUs</a></li>
+      <li><b>ATC '26</b><a href="publications.html#pub-003">SubSan: Efficient Memory Error Detection via Subtraction Checks</a></li>
+      <li><b>ACSAC '26</b><a href="publications.html#pub-004">WallaVy: Defending C++ Virtual-Call Hijacking in WebAssembly with Multi-Memory</a></li>
+      <li><b>ESORICS '26</b><a href="publications.html#pub-005">Mind the Gap: In-Process Isolation for Safe Rust in WebAssembly</a></li>
+      <li><b>Security '26</b><a href="publications.html#pub-006">XCFI: Comprehensive Control-Flow Integrity for Arm TrustZone-M</a></li>
+      <li><b>ACSAC '25</b><a href="publications.html#pub-011">SMORE: Practical Redzone-Based Stack Memory Error Detection Mechanism for Embedded Systems</a></li>
+      <li><b>ACSAC '25</b><a href="publications.html#pub-012">ELK: Effective Lock-and-Key Technique for Temporal Memory Safety on Embedded Devices in ARMv8-M</a></li>
     </ul>
     <p class="more hero-kpi"><a href="publications.html">전체 목록</a> (국제 논문 <span class="n">47</span>편, 국내 논문 <span class="n">67</span>편, 특허 <span class="n">28</span>건)</p>
   </section>

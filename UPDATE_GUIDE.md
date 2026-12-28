@@ -11,7 +11,7 @@
 | `members.html` | 교수 소개, 연구원 카드, Alumni 기준 목록 |
 | `news.html` | 연도별 전체 뉴스 기록과 Paper/Award/Notice 필터 |
 | `research.html` | 연구 주제와 대표 논문 링크 |
-| `projects.html` | 수행 중·완료 과제, 기관 역할과 기간 |
+| `projects.html` | 수행 중·완료 과제, 기관 역할과 기간 (메뉴에는 없음) |
 | `photos.html` | 연도별 사진 갤러리 |
 
 - 모든 페이지가 `assets/site.css`와 `assets/chrome.js`를 사용하고, 공통 헤더(왼쪽 검은 면)·푸터를 `#site-header`, `#site-footer`에 주입합니다.
@@ -24,7 +24,7 @@
 - 멤버 사진: `assets/researchers/<한글이름>.jpg`
 - 연구 이미지: `assets/research/`
 - 갤러리·페이지 이미지: `assets/draft/`
-- 로고: `assets/cslab-mark.png`, `assets/cslab-landscape.png`, 검은 면에 쓰는 흰색판 `assets/cslab-mark-white.png`, `assets/cslab-landscape-white.png`
+- 로고: `assets/cslab-mark.png`, `assets/cslab-landscape.png`, 검은 면에 쓰는 흰색판 `assets/cslab-mark-white.png`(심볼), `assets/cslab-word-white.png`(글자), `assets/cslab-horizontal-white.png`(모바일 가로형)
 - 모집 포스터: `assets/recruit-2026.png` 등 실제 참조 경로
 - 교수 CV: `assets/cv/kwon-cv.pdf` (`members.html`에서 연결)
 - `uploads/`는 원본 소스 모음입니다. 화면이 실제 참조하는 자원을 확인합니다.
@@ -39,6 +39,7 @@
 |---|---|---|---|---|
 | 국제 학술대회 | intl | conf | ICnn | 확인된 CSRankings/CORE/KIISE/BK21 등급 |
 | 국제 학술지 | intl | journal | IJnn | 확인된 JCR 분위 |
+| 프리프린트 | intl | preprint | 없음 | `Preprint` (편수에 넣지 않음, 약칭 없음) |
 | 국내 학술대회 | dom | conf | DCnn | pb d-conf |
 | 국내 논문지 | dom | journal | DJnn | pb d-journal |
 | 국내 학회지 | dom | mag | DJnn | pb d-mag |
@@ -49,12 +50,12 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 
 ### 1.2 현재 템플릿
 
-등급이 확인되지 않은 논문은 `.pbadges`를 비워 둡니다. 예전 `.pvenue` 템플릿을 복사하지 않습니다.
+`.pbadges` 맨 앞에는 학회·저널 약칭을 `<strong class="pabbr">ATC '26</strong>`처럼 넣습니다. 연도는 목록의 연도와 같습니다. 약칭이 없는 국내 논문지는 이름을 그대로 씁니다. 등급이 확인되지 않은 논문은 약칭만 넣습니다. 예전 `.pvenue` 템플릿을 복사하지 않습니다.
 
 ```html
 <article class="pub" data-cat="intl" data-sub="conf">
   <div class="pid">ICnn</div>
-  <div class="pbadges"></div>
+  <div class="pbadges"><strong class="pabbr">약칭 'YY</strong></div>
   <div>
     <h3 class="ptitle">출판사에서 확인한 정확한 논문 제목</h3>
     <div class="pauthors">Author One, Author Two, and Author Three</div>
@@ -67,7 +68,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 국내 논문도 같은 구조에 `data-cat="dom"`, 해당 `data-sub`, 종류 배지와 한글 저자 목록을 사용합니다.
 
 ```html
-<div class="pbadges"><span class="pb d-conf">학술대회</span></div>
+<div class="pbadges"><strong class="pabbr">약칭 'YY</strong><span class="pb d-conf">학술대회</span></div>
 <div class="pauthors"><u>저자1</u>, <u>저자2</u>, <u class="corr">권동현*</u></div>
 <div class="pmeta"><span>학술대회명 (약칭) · 2026.11.05 · pp. 19–21</span></div>
 ```
@@ -83,7 +84,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 - **국제 저널:** `공식 저널명 (약칭, 있는 경우) · 발행연월 또는 연도 · Vol. n, No. n, pp. 범위 또는 Article 번호`. 예: `Computers &amp; Security · Jan. 2027 · Vol. 172, Article 105174`. 온라인 선공개와 정식 발행 연도가 다르면 `<span>Online publication: 2026</span>`처럼 구분합니다. DOI의 숫자에서 날짜를 추정하지 않습니다.
 - **국내 학술대회:** `공식 행사명 (약칭, 있는 경우) · YYYY[.MM[.DD]] · pp. 범위 또는 논문번호`. 공식 프로그램으로 개별 발표일을 확인할 수 없으면 기존 연월을 유지합니다. 단일 확인 쪽은 `p.`, 범위는 `pp.`를 쓰고, 프로그램 번호를 수록 쪽수로 오인하지 않습니다.
 - **국내 논문지·학회지:** 각각 분류를 유지하고 `공식 간행물명 · 발행연월 · 권(호) · pp. 범위 또는 논문번호`를 씁니다. 확인하지 못한 필드는 생략합니다. 발행기관을 간행물명으로 대신하지 않습니다.
-- JCR/학회 등급은 확인된 기준만 반영합니다. `publications.html`의 `GROUPS`가 집계 라벨·설명을 정의하고 `.pbadges .pb`를 집계합니다. DATE 2027 기준은 [ICORE 2026 A](https://portal.core.edu.au/conf-ranks/421/), [KIISE A (2024-A-035)](https://academic.hallym.ac.kr/bbs/hallym/151/235363/download.do), [BK21 IF2 (BKCSA088)](https://www.inu.ac.kr/bbs/professor/1404/368396/download.do)입니다. [CSRankings](https://csrankings.org/)의 Design Automation 대상은 DAC와 ICCAD이므로 DATE에는 이 배지를 붙이지 않습니다. 다른 논문의 과거 등급을 일괄 재평가하지 않습니다.
+- JCR/학회 등급은 확인된 기준만 반영합니다. `publications.html`의 `GROUPS`가 집계 라벨·설명을 정의하고 `.pbadges .pb`를 집계합니다. DATE 2027 기준은 [ICORE 2026 A](https://portal.core.edu.au/conf-ranks/421/), [KIISE 2026 A (ARCH-06)](https://www.kiise.or.kr/TopConferences/data/SW%EB%B6%84%EC%95%BC%EC%9A%B0%EC%88%98%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%EB%AA%A9%EB%A1%9D_2026.pdf), [BK21 IF2 (BKCSA088)](https://www.inu.ac.kr/bbs/professor/1404/368396/download.do)입니다. [CSRankings](https://csrankings.org/)의 Design Automation 대상은 DAC와 ICCAD이므로 DATE에는 이 배지를 붙이지 않습니다. KIISE 등급은 발표 연도와 관계없이 2026년 목록(SS, S, A, B)을 기준으로 통일했습니다. 다른 기준의 과거 등급은 일괄 재평가하지 않습니다.
 
 ### 1.4 링크
 
@@ -95,7 +96,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 
 ### 1.5 통계
 
-- 국제 = intl article 수, 국내 = dom article 수, 특허 = patent article 수입니다. 출원·등록 배지가 여러 개여도 특허를 중복 합산하지 않습니다.
+- 국제 = 프리프린트를 뺀 intl article 수, 국내 = dom article 수, 특허 = patent article 수입니다. 출원·등록 배지가 여러 개여도 특허를 중복 합산하지 않습니다.
 - `publications.html`의 `.maintab button .ct`는 초기 HTML에도 맞는 수를 쓰고, 스크립트가 실제 article 수로 다시 계산합니다.
 - `#pubtally`는 배지 기준 자동 집계입니다. 배지가 없는 논문도 탭 전체 건수에는 포함됩니다.
 - `index.html`의 `.hero-kpi .n`은 정적 값입니다. 국제 논문/국내 논문/특허 수를 직접 동기화합니다.
@@ -115,7 +116,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 </a>
 ```
 
-- data-tag와 배지 종류는 paper / award / notice입니다. 특허·과제·장학 등은 notice입니다.
+- data-tag와 배지 종류는 paper / award / notice입니다. 특허·과제·장학 등은 notice입니다. 논문 배지에는 SCIE·KCI 같은 등재 구분이 아니라 학회·저널 약칭(`TECS '26`)을 씁니다.
 - 링크가 없으면 `<div class="news-row no-link" data-tag="...">`를 사용하고 이동 화살표를 넣지 않습니다.
 - 연도 헤더의 `N건`을 실제 행 수와 맞춥니다.
 - 날짜는 사건 발생일입니다. 채택일·출판일·발표일을 혼동하지 않습니다.
@@ -130,7 +131,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 3. 프로필 사진·이름·링크를 확인합니다. 공식 프로필 또는 본인이 확인한 철자가 없으면 영문 이름을 임의 수정하지 않습니다.
 4. `.focus`는 확인된 연구 키워드를 담습니다. 모르는 관심 분야를 추측하지 않습니다.
 5. 졸업생은 `.alumni-list`에 최신순으로 추가합니다. 학위 표기는 Ph.D. / M.S. / B.S.입니다. 졸업일·소속은 확인된 정보만 표시합니다.
-6. 개인 링크가 있는 멤버는 `<a class="mcard" href="...">`, 없으면 `<div class="mcard">`를 사용합니다. 사진은 CSS가 흑백으로 표시하므로 컬러 원본을 넣습니다. `M / NN`은 화면에 표시되지 않습니다.
+6. 개인 링크가 있는 멤버는 `<a class="mcard" href="...">`, 없으면 `<div class="mcard">`를 사용합니다. 사진은 컬러로 표시됩니다. 영문 이름은 논문에 쓰는 공식 표기를 따릅니다. `M / NN`은 화면에 표시되지 않습니다.
 
 ```html
 <div class="row">

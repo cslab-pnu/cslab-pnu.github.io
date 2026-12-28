@@ -13,95 +13,139 @@
 <div id="site-header"></div>
 
 <header class="page-head" data-screen-label="01 Research">
-  <h1 class="page-title">Research Topics</h1>
+  <h1 class="page-title">Research</h1>
 </header>
 
 <section class="section" data-screen-label="Topics">
 
-<article class="topic" id="r01">
-  <div class="num">R / 01<small>Hardware-assisted<br/>System Security</small></div>
-  <div class="body">
-    <h2>Hardware-assisted System Security</h2>
-    <p class="lede">상용 ARM 프로세서에 내장된 하드웨어 보안 기능(TrustZone-M · Memory Tagging Extension · 메모리 도메인 · Pointer Authentication 등)을 컴파일러·운영체제 기술과 결합하여, 자원이 제한된 임베디드·IoT 기기에 메모리 안전성과 제어흐름 무결성을 낮은 오버헤드로 이식하는 기술을 연구합니다.</p>
-    <p>오늘날 컴퓨팅 시스템에 대한 보안 위협은 안전이 매우 중요한 자율주행자동차나 임베디드 의료기기로까지 확장되고 있습니다. 이러한 기기 대부분은 성능·전력 제약이 크기 때문에, 소프트웨어만으로 강력한 보안을 구현하기는 어렵습니다. 본 연구실은 상용 프로세서가 이미 제공하는 하드웨어 보안 기능을 최대한 활용하여, 낮은 오버헤드로 메모리 오류(공간적·시간적 메모리 안전성)와 제어흐름 변조를 막는 기술을 연구합니다. 특히 컴파일러 계측과 운영체제 지원을 통해 ARM Cortex-M · ARMv8-M 기반 임베디드 환경에서 실용적으로 동작하는 보안 솔루션을 설계하는 것을 목표로 합니다.</p>
-    <div class="tags"><span class="tag">컴파일러</span><span class="tag">운영체제</span><span class="tag">임베디드 시스템</span><span class="tag">ARM MTE</span><span class="tag">제어흐름 무결성</span></div>
-    <div class="pubs">
-      <h4>Representative publications</h4>
-      <ul>
-        <li><span class="venue">Security '26</span><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/gu-yunju" target="_blank" rel="noopener"><b>XCFI</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">ACSAC '25</span><a href="https://doi.org/10.1109/ACSAC67867.2025.00029" target="_blank" rel="noopener"><b>SMORE</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">ACSAC '25</span><a href="https://doi.org/10.1109/ACSAC67867.2025.00030" target="_blank" rel="noopener"><b>ELK</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">DAC '24</span><a href="https://dl.acm.org/doi/10.1145/3649329.3655949" target="_blank" rel="noopener"><b>Look Before You Access</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">TIFS '23</span><a href="https://ieeexplore.ieee.org/document/10196334" target="_blank" rel="noopener"><b>ZOMETAG</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">Security '19</span><a href="https://www.usenix.org/conference/usenixsecurity19/presentation/kwon" target="_blank" rel="noopener"><b>uXOM</b><span class="arr">↗</span></a></li>
-      </ul>
-    </div>
+<article class="topic" id="memory-safety">
+  <div class="topic-main">
+    <h2>Memory Safety</h2>
+    <p class="lede">메모리 오류를 찾아내고, 이를 악용한 제어흐름 탈취를 적은 부담으로 막습니다.</p>
+    <figure>
+      <div class="frame"><img src="assets/research/subsan.png" width="1400" height="686" alt="SubSan의 전체 구조. 포인터 태그와 객체 상한을 메타데이터에 함께 저장하고 뺄셈 한 번으로 메모리 오류를 검사한다"/></div>
+      <figcaption>SubSan의 전체 구조</figcaption>
+    </figure>
   </div>
-  <figure>
-    <div class="frame"><img src="assets/research/uxom.jpg" alt="uXOM-enabled binary instrumentation pipeline"/></div>
-    <div class="meta">
-      <div>분야<b>HW-assisted Security</b></div>
-      <div>플랫폼<b>ARM · x86</b></div>
-      <div>기술<b>Compiler · OS</b></div>
-    </div>
-  </figure>
+  <div class="subtopics">
+    <section class="subtopic">
+      <h3>Embedded Memory Protection</h3>
+      <p>자원이 적은 ARM Cortex-M급 기기에서 스택과 힙의 공간적, 시간적 메모리 오류를 막습니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">ACSAC '25</span><a href="https://doi.org/10.1109/ACSAC67867.2025.00029" target="_blank" rel="noopener">SMORE</a></li>
+        <li><span class="venue">ACSAC '25</span><a href="https://doi.org/10.1109/ACSAC67867.2025.00030" target="_blank" rel="noopener">ELK</a></li>
+        <li><span class="venue">DAC '24</span><a href="https://doi.org/10.1145/3649329.3655949" target="_blank" rel="noopener">Look Before You Access</a></li>
+      </ul>
+    </section>
+    <section class="subtopic">
+      <h3>Memory Error Detection</h3>
+      <p>개발과 시험 단계에서 메모리 오류를 찾아내는 sanitizer의 검사 비용을 줄입니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">ATC '26</span><a href="https://doi.org/10.1145/3828523.3857103" target="_blank" rel="noopener">SubSan</a></li>
+      </ul>
+    </section>
+    <section class="subtopic">
+      <h3>Control-Flow Integrity</h3>
+      <p>공격자가 프로그램의 실행 흐름을 바꾸지 못하도록 TrustZone-M 환경의 제어흐름을 보호합니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">Security '26</span><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/gu-yunju" target="_blank" rel="noopener">XCFI</a></li>
+      </ul>
+    </section>
+  </div>
 </article>
 
-<article class="topic" id="r02">
-  <div class="num">R / 02<small>Architectural Supports<br/>for System Security</small></div>
-  <div class="body">
-    <h2>Architectural Supports for System Security</h2>
-    <p class="lede">누구나 확장할 수 있는 RISC-V Open ISA를 활용해 새로운 하드웨어 보안 기능을 직접 설계하고, 이를 기반으로 프로세스 내 메모리 격리·제어흐름 무결성 등 시스템 보안 솔루션을 개발하는 연구를 수행합니다.</p>
-    <p>빠르게 변화하는 보안 위협에 대응하려면 새로운 보안 기능을 신속하게 컴퓨팅 시스템에 추가할 수 있어야 합니다. 하지만 상용 프로세서는 보안 기능 도입에 보수적인 입장을 취하고 있어, 원하는 기능을 직접 넣기가 어렵습니다. 이러한 한계를 극복하기 위해, 본 연구실은 누구나 명령어 집합을 확장할 수 있는 RISC-V Open ISA를 활용하여 메모리 격리, 태그드 메모리, 제어흐름 무결성 등 새로운 하드웨어 보안 기능을 직접 설계하고, FPGA 프로토타이핑과 컴파일러·운영체제 지원을 통해 실제 동작하는 보안 솔루션으로 구현합니다.</p>
-    <div class="tags"><span class="tag">컴퓨터구조</span><span class="tag">하드웨어 설계</span><span class="tag">RISC-V</span><span class="tag">태그드 메모리</span><span class="tag">In-process Isolation</span></div>
-    <div class="pubs">
-      <h4>Representative publications</h4>
-      <ul>
-        <li><span class="venue">C&amp;S '26</span><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167404825005012" target="_blank" rel="noopener"><b>Beyond Address Spaces</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">ICCAD '20</span><a href="https://dl.acm.org/doi/abs/10.1145/3400302.3415727" target="_blank" rel="noopener"><b>RIMI</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">Sensors '22</span><a href="https://www.mdpi.com/1424-8220/22/4/1392" target="_blank" rel="noopener"><b>Bratter</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">Sensors '21</span><a href="https://www.mdpi.com/1424-8220/21/22/7771" target="_blank" rel="noopener"><b>CoMeT</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">DATE '19</span><a href="https://ieeexplore.ieee.org/abstract/document/8715277" target="_blank" rel="noopener"><b>RiskiM</b><span class="arr">↗</span></a></li>
-      </ul>
-    </div>
+<article class="topic" id="in-process-isolation">
+  <div class="topic-main">
+    <h2>In-Process Isolation</h2>
+    <p class="lede">한 프로세스 안에서 신뢰할 수 없는 코드와 안전하지 않은 코드를 나누어 피해가 번지지 않게 합니다.</p>
+    <figure>
+      <div class="frame"><img src="assets/research/walnut.png" width="1400" height="773" alt="Walnut의 메모리 배치. 안전한 Rust 객체는 memory #0에, unsafe Rust와 C/C++ 객체는 memory #n에 나누어 둔다"/></div>
+      <figcaption>Mind the Gap(Walnut)의 메모리 격리 구조</figcaption>
+    </figure>
   </div>
-  <figure>
-    <div class="frame"><img src="assets/research/pemi.jpg" alt="Microarchitecture of PEMI on a RISC-V processor"/></div>
-    <div class="meta">
-      <div>분야<b>ISA Design</b></div>
-      <div>플랫폼<b>RISC-V · FPGA</b></div>
-      <div>기술<b>Computer Arch.</b></div>
-    </div>
-  </figure>
+  <div class="subtopics">
+    <section class="subtopic">
+      <h3>WebAssembly Runtime Security</h3>
+      <p>WebAssembly 프로그램과 런타임의 메모리를 나누어 보호하고, JIT 컴파일된 코드의 변조를 막습니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">ACSAC '26</span><span>WallaVy</span></li>
+        <li><span class="venue">Access '26</span><a href="https://doi.org/10.1109/ACCESS.2025.3650447" target="_blank" rel="noopener">WARD</a></li>
+        <li><span class="venue">Access '25</span><a href="https://ieeexplore.ieee.org/abstract/document/10869388" target="_blank" rel="noopener">WasDom</a></li>
+      </ul>
+    </section>
+    <section class="subtopic">
+      <h3>Rust Isolation</h3>
+      <p>안전한 Rust 코드가 함께 실행되는 unsafe 코드나 다른 언어의 메모리 오류에 영향받지 않게 합니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">ESORICS '26</span><a href="https://doi.org/10.1007/978-3-032-38692-2_34" target="_blank" rel="noopener">Mind the Gap</a></li>
+        <li><span class="venue">C&amp;S '27</span><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167404826003500" target="_blank" rel="noopener">Hardware-assisted Isolation of Rust</a></li>
+      </ul>
+    </section>
+  </div>
 </article>
 
-<article class="topic" id="r03">
-  <div class="num">R / 03<small>Security Solutions<br/>for Applications</small></div>
-  <div class="body">
-    <h2>Development of Security Solutions for Applications</h2>
-    <p class="lede">WebAssembly 런타임, ROS 2 기반 로봇, 블록체인 스마트컨트랙트, 머신러닝 프레임워크 등 널리 쓰이는 응용 플랫폼의 고유한 특성을 고려하여, 각 플랫폼에 특화된 보안 솔루션을 설계·개발합니다.</p>
-    <p>사용자에게 다양한 편의를 제공하기 위해, 우리가 사용하는 컴퓨팅 시스템에는 점점 다양한 응용이 올라가고 있습니다. 웹어셈블리(WebAssembly) 런타임, 로봇(ROS 2) 응용, 블록체인 스마트컨트랙트, 머신러닝 프레임워크 등이 대표적입니다. 본 연구실은 이러한 응용들이 가지는 고유의 특성과 위협 모델을 분석하여, 프로세스 내 격리, 원격 증명(remote attestation), 메모리 안전성, 이상 탐지 등 각 플랫폼에 최적화된 보안 기법을 설계하고 개발하는 연구를 수행합니다.</p>
-    <div class="tags"><span class="tag">WebAssembly</span><span class="tag">Rust</span><span class="tag">ROS 2</span><span class="tag">Blockchain</span><span class="tag">코드 분석</span></div>
-    <div class="pubs">
-      <h4>Representative publications</h4>
-      <ul>
-        <li><span class="venue">ESORICS '26</span><a href="https://doi.org/10.1007/978-3-032-38692-2_34" target="_blank" rel="noopener"><b>Mind the Gap</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">T-ASE '25</span><a href="https://doi.org/10.1109/TASE.2024.3525050" target="_blank" rel="noopener"><b>ROSec</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">Access '26</span><a href="https://doi.org/10.1109/ACCESS.2026.3655366" target="_blank" rel="noopener"><b>SERA</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">Access '25</span><a href="https://doi.org/10.1109/ACCESS.2025.3556864" target="_blank" rel="noopener"><b>Watch Your Callback</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">Access '25</span><a href="https://ieeexplore.ieee.org/abstract/document/10869388" target="_blank" rel="noopener"><b>WasDom</b><span class="arr">↗</span></a></li>
-        <li><span class="venue">Access '24</span><a href="https://ieeexplore.ieee.org/document/10496091" target="_blank" rel="noopener"><b>MECAT</b><span class="arr">↗</span></a></li>
-      </ul>
-    </div>
+<article class="topic" id="physical-ai-security">
+  <div class="topic-main">
+    <h2>Physical AI Security</h2>
+    <p class="lede">로봇과 기기에서 직접 실행되는 AI를 모델 추론부터 통신까지 보호합니다.</p>
+    <figure>
+      <div class="frame"><img src="assets/research/tzpy.png" width="1400" height="659" alt="TzPy의 전체 구조. TrustZone 보안 영역 안에서 Python 코드를 실행하고 주변장치 접근을 통제한다"/></div>
+      <figcaption>TzPy의 전체 구조</figcaption>
+    </figure>
   </div>
-  <figure>
-    <div class="frame"><img src="assets/research/apps.jpg" alt="TPMP framework, TCST design overview, and ROS 2 attack-detection system"/></div>
-    <div class="meta">
-      <div>분야<b>Application Sec.</b></div>
-      <div>플랫폼<b>Wasm · ROS · Blockchain</b></div>
-      <div>기술<b>Code Analysis</b></div>
-    </div>
-  </figure>
+  <div class="subtopics">
+    <section class="subtopic">
+      <h3>On-Device AI Protection</h3>
+      <p>마이크로컨트롤러에서 CPU와 NPU가 함께 수행하는 추론 과정을 컴파일러 기술로 보호합니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">DATE '27</span><span>TEMPO</span></li>
+      </ul>
+    </section>
+    <section class="subtopic">
+      <h3>Trusted Execution Environments</h3>
+      <p>TrustZone 안에서 응용 코드를 실행해 운영체제가 공격받아도 코드와 데이터를 지킵니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">TECS '26</span><a href="https://doi.org/10.1145/3817117" target="_blank" rel="noopener">TzPy</a></li>
+      </ul>
+    </section>
+    <section class="subtopic">
+      <h3>Robot System Security</h3>
+      <p>ROS 2와 micro-ROS 로봇의 구성 요소를 격리하고, 통신 상대를 검증하고, 이상 동작을 찾아냅니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">T-ASE '25</span><a href="https://doi.org/10.1109/TASE.2024.3525050" target="_blank" rel="noopener">ROSec</a></li>
+        <li><span class="venue">Access '26</span><a href="https://doi.org/10.1109/ACCESS.2026.3655366" target="_blank" rel="noopener">SERA</a></li>
+        <li><span class="venue">Access '25</span><a href="https://doi.org/10.1109/ACCESS.2025.3556864" target="_blank" rel="noopener">Watch Your Callback</a></li>
+      </ul>
+    </section>
+  </div>
+</article>
+
+<article class="topic" id="secure-processor-architecture">
+  <div class="topic-main">
+    <h2>Secure Processor Architecture</h2>
+    <p class="lede">필요한 보안 기능을 RISC-V에 직접 설계하고 FPGA에서 검증합니다.</p>
+    <figure>
+      <div class="frame"><img src="assets/research/worldclave.png" width="1600" height="746" alt="WorldClave의 전체 구조. RISC-V WorldGuard 하드웨어 위에서 보안 모니터가 각 ROS 2 노드와 장치를 분리한다"/></div>
+      <figcaption>WorldClave의 전체 구조</figcaption>
+    </figure>
+  </div>
+  <div class="subtopics">
+    <section class="subtopic">
+      <h3>RISC-V Security Extensions</h3>
+      <p>RISC-V 명령어 집합을 확장해 프로세스 안의 메모리를 하드웨어로 격리합니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">C&amp;S '26</span><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167404825005012" target="_blank" rel="noopener">Beyond Address Spaces</a></li>
+        <li><span class="venue">ICCAD '20</span><a href="https://dl.acm.org/doi/abs/10.1145/3400302.3415727" target="_blank" rel="noopener">RIMI</a></li>
+      </ul>
+    </section>
+    <section class="subtopic">
+      <h3>FPGA Security Prototyping</h3>
+      <p>설계한 보안 기능을 FPGA에 올려 실제로 동작하는지 확인합니다.</p>
+      <ul class="pubs">
+        <li><span class="venue">arXiv '26</span><a href="https://arxiv.org/abs/2612.00754" target="_blank" rel="noopener">WorldClave</a></li>
+      </ul>
+    </section>
+  </div>
 </article>
 
 </section>
