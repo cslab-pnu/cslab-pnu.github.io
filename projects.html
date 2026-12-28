@@ -6,74 +6,19 @@
 <title>Projects · CSLab @ PNU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/site.css"/>
-<style>
-.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:30px 0 60px}
-.proj{grid-column:span 6;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;padding:34px 32px 28px;display:flex;flex-direction:column;gap:16px;position:relative;min-height:280px}
-.proj .pmeta div b{color:var(--ink)}
-.proj .ptag{background:var(--accent-tint);color:var(--accent);border-color:transparent}
-.proj h3{color:var(--ink)}
-.proj h3 em{color:var(--accent);font-style:normal}
-.proj p{color:var(--ink-2)}
-
-.past-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 0 80px}
-.past{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;font-family:var(--sans)}
-.past .ptop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.past .pidx{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent)}
-.past .ptag{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;padding:3px 8px;border:1px solid var(--line-strong);border-radius:3px;white-space:nowrap}
-.past h4{font-family:var(--sans);font-weight:600;font-size:14px;line-height:1.4;color:var(--ink);margin:4px 0 6px;letter-spacing:-.01em;text-wrap:pretty}
-.past .pmeta-s{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);line-height:1.55;letter-spacing:.02em;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
-.past .pmeta-s b{font-family:var(--sans);font-weight:500;color:var(--ink-2);letter-spacing:0}
-:root[data-theme="dark"] .past{background:var(--panel);border-color:var(--line)}
-:root[data-theme="dark"] .past h4{color:var(--ink)}
-:root[data-theme="dark"] .past .pmeta-s{border-top-color:var(--line-strong);color:var(--ink-3)}
-:root[data-theme="dark"] .past .pmeta-s b{color:var(--ink-2)}
-:root[data-theme="dark"] .past .ptag{color:var(--ink-3);border-color:var(--line-strong)}
-:root[data-theme="dark"] .past .pidx{color:var(--accent)}
-@media (max-width: 980px){
-  .proj{grid-column:span 12}
-  .past-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width: 640px){
-  .past-grid{grid-template-columns:1fr}
-}
-.proj .ptop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.proj .pidx{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.18em}
-.proj .pidx em{font-style:normal;color:var(--ink-3)}
-.proj .ptag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;padding:5px 10px;border:1px solid transparent;border-radius:4px;color:var(--accent);text-transform:uppercase;background:var(--accent-tint);white-space:nowrap}
-.proj h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 6px}
-.proj p{font-size:13.5px;line-height:1.65;margin:0;text-wrap:pretty}
-.proj .pmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
-.proj .pmeta div{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;padding-right:8px}
-.proj .pmeta div b{display:block;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--ink);text-transform:none;letter-spacing:0;margin-top:5px}
-.news-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:24px;margin-bottom:6px;border-bottom:1px solid var(--ink)}
-.news-toolbar h2{font-family:var(--serif);font-weight:400;font-size:48px;margin:0;letter-spacing:-.02em}
-.news-toolbar h2 em{font-style:italic;color:var(--accent)}
-.filter{display:flex;gap:6px;flex-wrap:wrap}
-.filter button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);cursor:pointer;text-transform:uppercase;transition:.2s}
-.filter button:hover{border-color:var(--ink)}
-.filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.timeline{padding:24px 0 80px}
-.year-band{display:grid;grid-template-columns:120px 1fr;gap:36px;padding:36px 0;border-top:1px solid var(--line)}
-.year-band .yr{font-family:var(--serif);font-style:italic;font-size:64px;line-height:1;color:var(--ink-3);position:sticky;top:96px;height:fit-content}
-.year-band .yr small{display:block;font-family:var(--mono);font-style:normal;font-size:11px;color:var(--ink-3);letter-spacing:.16em;margin-top:8px}
-</style>
 </head>
 <body id="top">
 <div id="site-header"></div>
 
 <header class="page-head" data-screen-label="01 Projects">
-  <div class="breadcrumb"><a href="index.html">CSLab</a><span class="sep">/</span><span>Projects</span></div>
-  <span class="eyebrow">— 04 / Research Projects</span>
-  <h1 class="page-title">Research <em>Projects.</em></h1>
+  <h1 class="page-title">Research Projects</h1>
 </header>
 
-<section class="section" data-screen-label="Active Projects" style="padding-top:30px">
+<section class="section" data-screen-label="Active Projects">
   <div class="sec-head">
-    <span class="sec-num">— 01 / Current</span>
-    <h2 class="sec-title">Current <em>Projects.</em></h2>
+    <h2 class="sec-title">Current Projects</h2>
     <p class="sec-aside">현재 수행 중인 6개 정부 · 산업 연구·인력양성 과제.</p>
   </div>
 
@@ -103,7 +48,7 @@
 
     <article class="proj">
       <div class="ptop"><span class="pidx">PJ / 14</span></div>
-      <h3>온디바이스 피지컬 AI를 위한 <em>신뢰실행환경 기반</em> 시스템 보안 연구</h3>
+      <h3>온디바이스 피지컬 AI를 위한 신뢰실행환경 기반 시스템 보안 연구</h3>
       <div class="pmeta">
         <div>지원기관<b>한국연구재단</b></div>
         <div>사업<b>개인기초연구 (과기정통부, R&amp;D)</b></div>
@@ -113,7 +58,7 @@
 
     <article class="proj">
       <div class="ptop"><span class="pidx">PJ / 12</span></div>
-      <h3><em>제로트러스트 클라우드 보안</em> 신기술 연구 및 혁신인재 양성</h3>
+      <h3>제로트러스트 클라우드 보안 신기술 연구 및 혁신인재 양성</h3>
       <div class="pmeta">
         <div>지원부처<b>과학기술정보통신부</b></div>
         <div>전문기관<b>정보통신기획평가원(IITP)</b></div>
@@ -124,7 +69,7 @@
 
     <article class="proj">
       <div class="ptop"><span class="pidx">PJ / 13</span></div>
-      <h3>익명화된 <em>기밀실행</em>을 이용한 전주기적 데이터 프라이버시 보호 기술 개발</h3>
+      <h3>익명화된 기밀실행을 이용한 전주기적 데이터 프라이버시 보호 기술 개발</h3>
       <div class="pmeta">
         <div>지원부처<b>과학기술정보통신부</b></div>
         <div>전문기관<b>정보통신기획평가원(IITP)</b></div>
@@ -135,7 +80,7 @@
 
     <article class="proj">
       <div class="ptop"><span class="pidx">PJ / 03</span></div>
-      <h3><em>블록체인 기반</em> 및 플랫폼 분야 핵심기술 개발 및 미래 혁신인재 양성</h3>
+      <h3>블록체인 기반 및 플랫폼 분야 핵심기술 개발 및 미래 혁신인재 양성</h3>
       <div class="pmeta">
         <div>지원부처<b>과학기술정보통신부</b></div>
         <div>전문기관<b>정보통신기획평가원(IITP)</b></div>
@@ -146,10 +91,9 @@
   </div>
 </section>
 
-<section class="section" data-screen-label="Past Projects" style="padding-top:10px">
+<section class="section" data-screen-label="Past Projects">
   <div class="sec-head">
-    <span class="sec-num">— 02 / Past</span>
-    <h2 class="sec-title">Past <em>Projects.</em></h2>
+    <h2 class="sec-title">Past Projects</h2>
     <p class="sec-aside">완료된 12개 정부 · 산업 연구·인력양성 과제 (2019 — 2026).</p>
   </div>
 

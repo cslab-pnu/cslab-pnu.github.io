@@ -6,7 +6,7 @@
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | Hero, 성과 통계, Recent News 요약, Ticker, 연구 소개, 하위 페이지 링크, 모집 안내 |
+| `index.html` | 연구실 소개, 모집 안내, 새 소식 요약, 연구 분야, 최근 학회 논문, 논문·특허 편수 |
 | `publications.html` | 논문·특허 기준 목록. 국제/국내/특허 탭과 배지 집계 |
 | `members.html` | 교수 소개, 연구원 카드, Alumni 기준 목록 |
 | `news.html` | 연도별 전체 뉴스 기록과 Paper/Award/Notice 필터 |
@@ -14,10 +14,9 @@
 | `projects.html` | 수행 중·완료 과제, 기관 역할과 기간 |
 | `photos.html` | 연도별 사진 갤러리 |
 
-- `index.html`은 자체 스타일·헤더·푸터·스크립트를 사용합니다. 나머지 페이지는 `assets/site.css`와 `assets/chrome.js`를 사용하고, 공통 헤더·푸터를 `#site-header`, `#site-footer`에 주입합니다.
-- 기본 테마는 라이트입니다. 저장된 `localStorage['cslab-theme']`이 `dark`이면 다크 테마를 사용합니다.
-- 네비게이션이나 모집 pill 변경 시 `index.html`과 `assets/chrome.js`를 함께 확인합니다.
-- `index.html`의 숨겨진 이전 섹션은 현재 표시되는 목록이 아닙니다.
+- 모든 페이지가 `assets/site.css`와 `assets/chrome.js`를 사용하고, 공통 헤더(왼쪽 검은 면)·푸터를 `#site-header`, `#site-footer`에 주입합니다.
+- 라이트 테마만 있습니다.
+- 메뉴는 `assets/chrome.js`의 `nav` 배열에서 바꿉니다.
 - `index_light.html`은 연결되지 않은 레거시 변형입니다. 30MB급 standalone HTML 4개는 오프라인 스냅샷으로 일상적인 갱신 대상이 아닙니다. 전체 파일을 무분별하게 읽거나 검색하지 않습니다.
 
 ### 자원 위치
@@ -25,7 +24,7 @@
 - 멤버 사진: `assets/researchers/<한글이름>.jpg`
 - 연구 이미지: `assets/research/`
 - 갤러리·페이지 이미지: `assets/draft/`
-- 로고: `assets/cslab-mark.png`, `assets/cslab-landscape.png`
+- 로고: `assets/cslab-mark.png`, `assets/cslab-landscape.png`, 검은 면에 쓰는 흰색판 `assets/cslab-mark-white.png`, `assets/cslab-landscape-white.png`
 - 모집 포스터: `assets/recruit-2026.png` 등 실제 참조 경로
 - 교수 CV: `assets/cv/kwon-cv.pdf` (`members.html`에서 연결)
 - `uploads/`는 원본 소스 모음입니다. 화면이 실제 참조하는 자원을 확인합니다.
@@ -99,7 +98,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 - 국제 = intl article 수, 국내 = dom article 수, 특허 = patent article 수입니다. 출원·등록 배지가 여러 개여도 특허를 중복 합산하지 않습니다.
 - `publications.html`의 `.maintab button .ct`는 초기 HTML에도 맞는 수를 쓰고, 스크립트가 실제 article 수로 다시 계산합니다.
 - `#pubtally`는 배지 기준 자동 집계입니다. 배지가 없는 논문도 탭 전체 건수에는 포함됩니다.
-- `index.html`의 `.hero-kpi .n`은 정적 값입니다. International/Domestic/Patents 수를 직접 동기화합니다. 네 번째 값은 운영연수입니다.
+- `index.html`의 `.hero-kpi .n`은 정적 값입니다. 국제 논문/국내 논문/특허 수를 직접 동기화합니다.
 - 예전 상단 `.stats` 박스나 About 통계는 현재 화면의 통계 위치가 아닙니다. 남은 CSS만 보고 새 박스를 만들지 않습니다.
 - `.year-head .summary`는 현재 숨겨져 있습니다. 갱신한다면 실제 항목 수를 사용하되 화면 집계의 근거로 삼지 않습니다.
 
@@ -118,11 +117,11 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 
 - data-tag와 배지 종류는 paper / award / notice입니다. 특허·과제·장학 등은 notice입니다.
 - 링크가 없으면 `<div class="news-row no-link" data-tag="...">`를 사용하고 이동 화살표를 넣지 않습니다.
-- 연도 헤더의 `N events`를 실제 행 수와 맞춥니다.
+- 연도 헤더의 `N건`을 실제 행 수와 맞춥니다.
 - 날짜는 사건 발생일입니다. 채택일·출판일·발표일을 혼동하지 않습니다.
 - `#latest-news-date`는 “최근 소식” 날짜입니다. 정적 텍스트와 datetime을 최신 뉴스에 맞추고, 스크립트도 전체 행의 가장 최근 날짜를 계산합니다. 사이트 편집일로 덮어쓰지 않습니다.
-- 메인 노출 소식은 `index.html`의 `.hero-news .hn-list`에 별도 요약합니다. 전체 기록과 제목·날짜가 일치해야 합니다.
-- Ticker에 추가하면 `.ticker .lane`의 **앞·뒤 두 절반**에 같은 내용을 넣습니다. 무한 스크롤용 반복을 제거하지 않습니다.
+- 메인 노출 소식은 `index.html`의 `.hero-news .hn-list`에 최근 5건을 별도 요약합니다. 전체 기록과 제목·날짜가 일치해야 합니다.
+- 국제 학술대회 논문이 채택되면 `index.html`의 `.recent-papers`에도 추가하고 `publications.html#논문id`로 연결합니다.
 
 ## 3. 멤버 합류·진학·졸업
 
@@ -131,7 +130,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 3. 프로필 사진·이름·링크를 확인합니다. 공식 프로필 또는 본인이 확인한 철자가 없으면 영문 이름을 임의 수정하지 않습니다.
 4. `.focus`는 확인된 연구 키워드를 담습니다. 모르는 관심 분야를 추측하지 않습니다.
 5. 졸업생은 `.alumni-list`에 최신순으로 추가합니다. 학위 표기는 Ph.D. / M.S. / B.S.입니다. 졸업일·소속은 확인된 정보만 표시합니다.
-6. `index.html`의 숨겨진 `#members`를 유지한다면 요약도 확인합니다. 현재 `.explore-grid` 카드에는 멤버 수 문구가 없습니다.
+6. 개인 링크가 있는 멤버는 `<a class="mcard" href="...">`, 없으면 `<div class="mcard">`를 사용합니다. 사진은 CSS가 흑백으로 표시하므로 컬러 원본을 넣습니다. `M / NN`은 화면에 표시되지 않습니다.
 
 ```html
 <div class="row">
@@ -142,7 +141,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 
 ## 4. 모집·프로젝트·사진·CV
 
-- 모집: `index.html`의 `#recruit-pill`, `#recruit`, `#recruit-modal`과 `assets/chrome.js`의 모집 pill을 함께 확인합니다. 포스터 파일 경로도 갱신합니다.
+- 모집: `index.html`의 `#recruit-open`(안내 띠)과 `#recruit-modal`을 함께 확인합니다. 포스터 파일 경로도 갱신합니다.
 - 과제: `projects.html`에서 현재/완료 상태, 기간, 집계 수를 맞춥니다. 지원부처·전문기관·발주기관·지원기관은 서로 다른 역할이므로 한 라벨로 통일하지 않습니다.
 - 사진: `photos.html` 해당 연도에 추가하고 `.year-count`를 맞춥니다. 사진 설명·날짜는 확인된 정보로 작성합니다.
 - CV: 재생성한 PDF의 페이지 나눔과 링크를 확인한 뒤 `assets/cv/kwon-cv.pdf`를 갱신합니다. HTML 서지 형식만 수정하는 작업에서 PDF를 덮어쓰지 않습니다.
@@ -158,10 +157,9 @@ python3 -m http.server 8000
 - [ ] 논문 제목 변경을 출판사 근거와 대조했는가?
 - [ ] 논문 총계·탭 숫자·메인 hero-kpi가 일치하는가?
 - [ ] News 행 수·날짜·필터·“최근 소식” 표시가 일치하는가?
-- [ ] 메인 Recent News와 Research의 중복 제목·링크가 일치하는가?
-- [ ] Ticker 두 절반이 같은가?
+- [ ] 메인 새 소식·최근 학회 논문과 Research의 중복 제목·링크가 일치하는가?
 - [ ] 멤버 그룹 수·ID·이미지·외부 링크가 맞는가?
-- [ ] 데스크톱/모바일, 라이트/다크에서 줄바꿈과 가로 넘침을 확인했는가?
+- [ ] 데스크톱/모바일에서 줄바꿈과 가로 넘침을 확인했는가?
 - [ ] 논문 탭 반복 전환, News 필터, 모바일 메뉴 열기/닫기와 Escape가 동작하는가?
 - [ ] 콘솔 오류와 깨진 내부 링크를 확인했는가?
 - [ ] 배포가 허용된 작업이면 변경 파일 검토·커밋 후 main에 반영했는가?

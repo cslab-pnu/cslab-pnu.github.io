@@ -6,158 +6,28 @@
 <title>Publications · CSLab @ PNU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/site.css"/>
-<style>
-.legend{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;margin:18px 0 30px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.legend .item{display:flex;align-items:center;gap:8px}
-.legend u{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
-.legend .sel{color:var(--ink);font-weight:600}
-.legend .corr{color:var(--ink)}
-.legend a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(20,60,172,.3);transition:border-color .2s}
-.legend a:hover{border-bottom-color:var(--accent)}
-:root[data-theme="dark"] .legend a{border-bottom-color:rgba(123,160,255,.35)}
-.legend .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle}
-.legend .swatch.gn{background:#1e7e3a}
-.legend .swatch.rd{background:#c0392b}
-.legend .swatch.bl{background:#1f4ea8}
-.legend .swatch.gy{background:#2d3748}
-
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:30px 0 40px}
-.stats div{padding:24px 0;border-right:1px solid var(--line);text-align:center}
-.stats div:last-child{border-right:0}
-.stats .n{font-family:var(--serif);font-size:48px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
-.stats .n em{font-style:italic;color:var(--accent)}
-.stats .l{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em;margin-top:8px}
-/* per-tab badge tally table (with per-group source link + description) */
-.tally{border-top:1px solid var(--ink);margin:30px 0 0;padding:6px 0 8px}
-.tally .tgroup{padding:16px 0;border-top:1px solid var(--line)}
-.tally .tgroup:first-child{border-top:none}
-.tally .ghead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.tally .glabel{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.tally a.glabel{text-decoration:none;border-bottom:1px solid rgba(20,60,172,.3);transition:color .2s,border-color .2s}
-.tally a.glabel:hover{color:var(--accent);border-bottom-color:var(--accent)}
-:root[data-theme="dark"] .tally a.glabel{border-bottom-color:rgba(123,160,255,.35)}
-.tally .gdesc{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);letter-spacing:0}
-.tally .gitems{display:flex;flex-wrap:wrap;gap:11px 22px}
-.tally .titem{display:inline-flex;align-items:center;gap:8px}
-.tally .titem .c{font-family:var(--serif);font-size:20px;line-height:1;color:var(--ink);letter-spacing:-.01em}
-.tally .titem .c.zero{color:var(--ink-3);opacity:.45}
-@media(max-width:760px){
-  .legend{gap:11px 16px;margin:14px 0 24px}
-  .tally .gitems{gap:9px 18px}
-  .tally .titem .c{font-size:17px}
-}
-
-.maintab{display:flex;gap:8px;margin:30px 0 24px;flex-wrap:wrap}
-.maintab button{font-family:var(--mono);font-size:12px;letter-spacing:.16em;padding:12px 20px;border:1px solid var(--line-strong);background:var(--bg-2);color:var(--ink-2);cursor:pointer;text-transform:uppercase;font-weight:600;transition:all .15s ease;display:inline-flex;align-items:center;gap:10px}
-.maintab button:hover{color:var(--ink);border-color:var(--ink);background:var(--bg)}
-.maintab button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
-.maintab button .ct{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 7px;border-radius:999px;background:var(--panel);color:var(--ink-2);font-weight:700;font-size:11px;letter-spacing:.04em;margin-left:0}
-.maintab button.on .ct{background:rgba(255,255,255,.2);color:var(--bg)}
-
-.year-block{padding:34px 0;border-top:1px solid var(--line)}
-.year-block:first-of-type{border-top:1px solid var(--ink)}
-.year-head{display:grid;grid-template-columns:140px 1fr;gap:32px;align-items:baseline;margin-bottom:14px}
-.year-head .y{font-family:var(--serif);font-style:italic;font-size:72px;line-height:1;color:var(--ink)}
-.year-head .summary{display:none}
-.year-head .summary b{color:var(--ink);font-weight:600}
-
-.pub{display:grid;grid-template-columns:90px 130px 1fr auto;gap:24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
-.pub[data-pub-id]{grid-template-columns:130px minmax(0,1fr) auto}
-.pub .pbody{min-width:0;overflow-wrap:anywhere}
-.pub:hover{background:linear-gradient(to right,var(--accent-tint),transparent)}
-.pub:hover .ptitle{color:var(--accent)}
-.pub.selected .ptitle{color:var(--ink)}
-.pub.selected:hover .ptitle{color:var(--accent)}
-.pub .pid{font-family:var(--mono);font-size:12px;color:var(--ink-2);letter-spacing:.06em;padding-top:4px;font-weight:600}
-.pub .pvenue{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:3px;background:var(--ink);color:#fff;justify-self:start;height:fit-content;white-space:nowrap;line-height:1.3}
-.pub .pvenue.journal{background:#1e7e3a;color:#fff;border:none}
-.pub .pvenue.tier{background:var(--ink);color:#fff}
-.pub .pvenue.tier.sec{background:#c0392b;color:#fff}
-.pub .pvenue.tier.sys{background:#1f4ea8;color:#fff}
-.pub .pvenue.gen{background:transparent;color:var(--ink-2);border:1px solid var(--line-strong)}
-.pub .pvenue.dom{background:transparent;color:var(--ink-3);border:1px solid var(--line)}
-.pub .pvenue.patent{background:#2d3748;color:#fff}
-.pub .pvenue.granted{background:#1e7e3a;color:#fff}
-/* ranking/quality badges (replaces the venue-type badge column for intl pubs) */
-.pub .pvenue-abbr{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--ink-3);letter-spacing:0;white-space:nowrap}
-.pub .pbadges{display:flex;flex-direction:column;gap:5px;align-items:flex-start;padding-top:3px}
-.pb{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;padding:3px 7px;border-radius:3px;white-space:nowrap;line-height:1.25;border:1px solid transparent;text-align:center}
-.pb.tier1{background:#c9a227;color:#23262b}
-.pb.tier2{background:#a2a8b0;color:#23262b}
-.pb.tier3{background:#bf7d3c;color:#23262b}
-.pb.tier4{background:transparent;color:#6b7280;border-color:#9aa0a8}
-:root[data-theme="dark"] .pb.tier4{color:#aeb4bd;border-color:#767c86}
-/* domestic venue-type badges (categorical) */
-.pb.d-conf{background:#475569;color:#fff}
-.pb.d-journal{background:#4338ca;color:#fff}
-.pb.d-mag{background:transparent;color:#4338ca;border-color:#4338ca}
-/* patent status badges — hue = scope (국내 slate / 국제 teal), fill = status (출원 outline / 등록 solid) */
-.pb.p-dfile{background:transparent;color:#475569;border-color:#94a3b8}
-.pb.p-dgrant{background:#475569;color:#fff}
-.pb.p-ifile{background:transparent;color:#0e7490;border-color:#0e7490}
-.pb.p-igrant{background:#0e7490;color:#fff}
-:root[data-theme="dark"] .pb.d-mag{color:#a5b4fc;border-color:#6366f1}
-:root[data-theme="dark"] .pb.p-dfile{color:#cbd5e1;border-color:#64748b}
-:root[data-theme="dark"] .pb.p-ifile{color:#67e8f9;border-color:#22a5be}
-/* per-tab legend groups */
-.pub .ptitle{font-family:"Source Serif Pro","Source Serif 4","Charter","Iowan Old Style","Georgia","Times New Roman",serif;font-size:19px;line-height:1.32;letter-spacing:-.005em;color:var(--ink);margin:0;text-wrap:pretty;transition:color .2s;font-weight:600}
-.pub .pauthors{font-size:12px;color:var(--ink-2);margin-top:8px;font-family:var(--sans);letter-spacing:0;line-height:1.55}
-.pub .pauthors u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;color:var(--ink)}
-.pub .pauthors .corr{font-weight:600}
-.pub .pmeta{font-size:11px;color:var(--ink-3);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
-.pub .pmeta span{font-family:var(--mono);letter-spacing:.08em}
-.pub .pmeta .tag{padding:2px 7px;border:1px solid var(--line);border-radius:3px}
-.pub .pmeta .tag.rank{background:#fde8ec;border:1px solid #c0392b;color:#8a1f15;font-weight:600}
-.pub .plinks{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.pub .plinks a{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;border:1px solid var(--line-strong);padding:5px 9px;border-radius:3px}
-.pub .plinks a:hover{border-color:var(--accent);color:var(--accent)}
-
-.section-title{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
-
-.hidden{display:none}
-
-@media(max-width:900px){
-  .pub,.pub[data-pub-id]{grid-template-columns:minmax(0,1fr);gap:8px}
-  .pub[data-pub-id] .pbadges:empty,.pub[data-pub-id] .plinks:empty{display:none}
-  .pub .pbadges{flex-direction:row;flex-wrap:wrap;padding-top:0}
-  .pub .plinks{justify-content:flex-start}
-  .year-head{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .maintab{overflow-x:auto;flex-wrap:nowrap}
-  .maintab button{white-space:nowrap;padding:12px 14px}
-}
-  .pmeta .venue{font-weight:700;color:var(--ink)}
-  .pstatus{font-size:.94em;white-space:nowrap}
-</style>
 </head>
 <body id="top">
 <div id="site-header"></div>
 
 <header class="page-head" data-screen-label="01 Publications">
-  <div class="breadcrumb"><a href="index.html">CSLab</a><span class="sep">/</span><span>Publications</span></div>
-  <span class="eyebrow">— 05 / International &amp; Domestic Papers, Patents</span>
-  <h1 class="page-title">Publications.</h1>
+  <h1 class="page-title">Publications</h1>
 </header>
 
-<section class="section" data-screen-label="Stats" style="padding-top:10px;padding-bottom:0">
+<section class="section" data-screen-label="Stats">
   <div class="maintab" role="tablist">
-    <button class="on" data-tab="intl">International<span class="ct">47</span></button>
-    <button data-tab="dom">Domestic<span class="ct">67</span></button>
-    <button data-tab="patent">Patents<span class="ct">28</span></button>
+    <button class="on" data-tab="intl">국제 논문<span class="ct">47</span></button>
+    <button data-tab="dom">국내 논문<span class="ct">67</span></button>
+    <button data-tab="patent">특허<span class="ct">28</span></button>
   </div>
-  <div class="legend" data-tab="intl">
-    <div class="item"><span>(*)</span><span>corresponding author</span></div>
-    <div class="item"><span>(**)</span><span>joint first authors</span></div>
-    <div class="item"><u>underlined text</u><span>— our lab members</span></div>
-  </div>
+  <div class="legend" data-tab="intl">밑줄 친 이름은 연구실 구성원, * 교신저자, ** 공동 제1저자</div>
   <div class="tally" id="pubtally"></div>
 </section>
 
 <!-- ================= INTERNATIONAL ================= -->
-<section class="section tabsec" data-tab="intl" data-screen-label="Intl Papers" style="padding-top:0">
+<section class="section tabsec" data-tab="intl" data-screen-label="Intl Papers">
 <!-- BEGIN GENERATED LAB INTERNATIONAL PUBLICATIONS -->
   <div class="year-block">
     <div class="year-head"><div class="y">2027</div><div></div><div class="summary"><b>01</b> conference paper · <b>01</b> journal paper</div></div>
@@ -598,7 +468,7 @@
 </section>
 
 <!-- ================= DOMESTIC ================= -->
-<section class="section tabsec hidden" data-tab="dom" data-screen-label="Domestic" style="padding-top:0">
+<section class="section tabsec hidden" data-tab="dom" data-screen-label="Domestic">
 <!-- BEGIN GENERATED LAB DOMESTIC PUBLICATIONS -->
   <div class="year-block">
     <div class="year-head"><div class="y">2026</div><div></div><div class="summary"><b>08</b> 학회</div></div>
@@ -1163,7 +1033,7 @@
 </section>
 
 <!-- ================= PATENTS ================= -->
-<section class="section tabsec hidden" data-tab="patent" data-screen-label="Patents" style="padding-top:0">
+<section class="section tabsec hidden" data-tab="patent" data-screen-label="Patents">
 
   <div class="year-block">
     <div class="year-head"><div class="y">2026</div><div></div><div class="summary"><b>04</b> 출원</div></div>
@@ -1266,44 +1136,25 @@
       var name=g[0]||'', meta=g[2]||{}, head='';
       if(name||meta.d||meta.u){
         var label=meta.u
-          ? '<a class="glabel" href="'+esc(meta.u)+'" target="_blank" rel="noopener">'+esc(name)+' ↗</a>'
+          ? '<a class="glabel" href="'+esc(meta.u)+'" target="_blank" rel="noopener">'+esc(name)+'</a>'
           : (name?'<span class="glabel">'+esc(name)+'</span>':'');
-        var desc=meta.d ? '<span class="gdesc">'+esc(meta.d)+'</span>' : '';
-        head='<div class="ghead">'+label+desc+'</div>';
+        head=label;
       }
-      return '<div class="tgroup">'+head+'<div class="gitems">'+tiles+'</div></div>';
+      return '<div class="tgroup'+(head?'':' plain')+'">'+head+'<div class="gitems">'+tiles+'</div>'+(meta.d?'<span class="gdesc">'+esc(meta.d)+'</span>':'')+'</div>';
     }).join('');
   }
-  var current='intl';
-  // 탭별로 뱃지 폭을 그 탭에서 가장 긴 뱃지 폭으로 통일 (논문 목록 + 범례 + 통계표, 활성 탭만 측정 가능)
-  function equalizeBadges(tab){
-    var sec=document.querySelector('.tabsec[data-tab="'+tab+'"]');
-    var badges=[].concat(
-      [].slice.call(sec?sec.querySelectorAll('.pbadges .pb'):[]),
-      [].slice.call(tally?tally.querySelectorAll('.titem .pb'):[])
-    );
-    if(!badges.length) return;
-    badges.forEach(function(b){b.style.width='';});
-    var max=0;
-    badges.forEach(function(b){var w=b.getBoundingClientRect().width; if(w>max) max=w;});
-    if(max>0){var px=Math.ceil(max)+'px'; badges.forEach(function(b){b.style.width=px;});}
-  }
   function setTab(tab){
-    current=tab;
     document.querySelectorAll('.maintab button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab);});
     document.querySelectorAll('.tabsec').forEach(function(sec){sec.classList.toggle('hidden',sec.dataset.tab!==tab);});
     if(legend) legend.setAttribute('data-tab',tab);
     renderTally(tab);
-    equalizeBadges(tab);
   }
   document.querySelectorAll('.maintab button').forEach(function(btn){
-    btn.addEventListener('click',function(){setTab(btn.dataset.tab);window.scrollTo({top:0,behavior:'smooth'});});
+    btn.addEventListener('click',function(){setTab(btn.dataset.tab);});
     var ct=btn.querySelector('.ct');
     if(ct) ct.textContent=document.querySelectorAll('.pub[data-cat="'+btn.dataset.tab+'"]').length;
   });
   setTab('intl');
-  // 웹폰트 로드 이후 실제 폰트 기준으로 뱃지 폭 재측정
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){equalizeBadges(current);});}
 })();
 </script>
 </body>
