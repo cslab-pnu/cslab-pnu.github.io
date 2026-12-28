@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CSLab @ PNU, 부산대학교 컴퓨터보안연구실</title>
-<meta name="description" content="부산대학교 컴퓨터보안연구실(CSLab). 컴퓨터 아키텍처, 컴파일러, 운영체제를 바탕으로 시스템 보안을 연구합니다."/>
+<title>CSLab @ PNU · Computer Security Laboratory, Pusan National University</title>
+<meta name="description" content="Computer Security Laboratory (CSLab, 컴퓨터보안연구실) at Pusan National University. We protect software with compilers, operating systems, and processors."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"/>
@@ -14,44 +14,47 @@
 <div id="site-header"></div>
 
 <main class="home-main">
-  <h1 class="sr-only">부산대학교 컴퓨터보안연구실</h1>
-  <section class="slides" aria-label="연구실 단체사진">
+  <h1 class="sr-only">Computer Security Laboratory, Pusan National University</h1>
+  <section class="slides" aria-label="Lab photos">
     <div class="frame">
-      <picture class="slide on" data-caption="2025.12.09. 호놀룰루"><source media="(max-width:640px)" srcset="assets/home/2025-12-honolulu-phone.jpg"><img src="assets/home/2025-12-honolulu-wide.jpg" alt="호놀룰루 바닷가에서 찍은 연구실 단체사진" fetchpriority="high"></picture>
-      <picture class="slide" data-caption="2026.11.15–18. 홍콩, ATC 2026" aria-hidden="true"><source media="(max-width:640px)" srcset="assets/home/2026-11-hong-kong-phone.jpg"><img src="assets/home/2026-11-hong-kong-wide.jpg" alt="홍콩에서 찍은 연구실 단체사진"></picture>
-      <picture class="slide" data-caption="2025.04.04. 부산" aria-hidden="true"><source media="(max-width:640px)" srcset="assets/home/2025-04-busan-phone.jpg"><img src="assets/home/2025-04-busan-wide.jpg" alt="벚꽃 아래에서 찍은 연구실 단체사진"></picture>
+      <picture class="slide on" data-caption="2025.12.09. Honolulu"><source media="(max-width:640px)" srcset="assets/home/2025-12-honolulu-phone.jpg"><img src="assets/home/2025-12-honolulu-wide.jpg" alt="CSLAB members by the sea in Honolulu" fetchpriority="high"></picture>
+      <picture class="slide" data-caption="2026.11.15–18. Hong Kong, ATC '26" aria-hidden="true"><source media="(max-width:640px)" srcset="assets/home/2026-11-hong-kong-phone.jpg"><img src="assets/home/2026-11-hong-kong-wide.jpg" alt="CSLAB members in Hong Kong"></picture>
+      <picture class="slide" data-caption="2025.04.04. Busan" aria-hidden="true"><source media="(max-width:640px)" srcset="assets/home/2025-04-busan-phone.jpg"><img src="assets/home/2025-04-busan-wide.jpg" alt="CSLAB members under cherry blossoms in Busan"></picture>
     </div>
-    <div class="bar"><span class="caption">2025.12.09. 호놀룰루</span><div class="ctl" hidden></div></div>
+    <div class="bar"><span class="caption">2025.12.09. Honolulu</span><div class="ctl" hidden></div></div>
   </section>
 
-  <p class="lede">컴퓨팅 시스템에 존재하는 다양한 위협으로부터 시스템을 보호하는 연구를 합니다. 컴퓨터 아키텍처, 컴파일러, 운영체제를 바탕으로 웹, 온디바이스 AI, 로봇, 사물인터넷까지 다룹니다.</p>
+  <div class="intro">
+    <h2>We build secure<br>computing systems</h2>
+    <p><b>CSLAB</b> at Pusan National University is led by Prof. <a href="members.html">Donghyun Kwon</a>. We study how memory errors and untrusted code compromise real systems, and build defenses with compilers, operating systems, and processors, from the web to on-device AI and robots.</p>
+  </div>
 
-  <button class="recruit" id="recruit-open" type="button"><strong>2026 대학원생, 학부연구생을 모집합니다.</strong> 연구 장학금과 생활 보조금, 개인 PC를 지원합니다. <span>자세히 보기</span></button>
+  <button class="recruit" id="recruit-open" type="button"><strong>Now recruiting graduate and undergraduate researchers for 2026.</strong> Scholarship, stipend, and PC provided. <span>Details</span></button>
 
   <section class="hero-news">
-    <h2>새 소식</h2>
+    <h2>News</h2>
     <ul class="rows hn-list">
-      <li><b class="date">2026.12.15</b><a href="https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN109&amp;mode=view&amp;board_seq=1512986" target="_blank" rel="noopener">강정환 — 2026년도 4단계 BK21사업 우수 참여 인력 한국연구재단 이사장상 수상</a></li>
-      <li><b class="date">2026.12.11</b><a href="https://www.boannews.com/news/articleView.html?idxno=147955" target="_blank" rel="noopener">송수현 박사과정, 한국정보처리학회 운당학생논문상 수상</a></li>
-      <li><b class="date">2026.11.24</b><a href="publications.html#tempo">“TEMPO: Compiler-Synthesized Spatial–Temporal Protection for CPU–NPU Inference on MCUs” 채택, DATE '27</a></li>
-      <li><b class="date">2026.09.19</b><a href="publications.html">“SubSan: Efficient Memory Error Detection via Subtraction Checks” 채택, ATC '26</a></li>
-      <li><b class="date">2026.09.15</b><a href="publications.html">“Hardware-assisted Isolation of Rust from Unsafe Languages on ARM” 채택, C&amp;S</a></li>
+      <li><b class="date">2026.12.15</b><a href="https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN109&amp;mode=view&amp;board_seq=1512986" target="_blank" rel="noopener">Jeonghwan Kang — <span lang="ko">2026년도 4단계 BK21사업 우수 참여 인력 한국연구재단 이사장상</span></a></li>
+      <li><b class="date">2026.12.11</b><a href="https://www.boannews.com/news/articleView.html?idxno=147955" target="_blank" rel="noopener">Suhyeon Song — <span lang="ko">한국정보처리학회 운당학생논문상</span></a></li>
+      <li><b class="date">2026.11.24</b><a href="publications.html#tempo">“TEMPO: Compiler-Synthesized Spatial–Temporal Protection for CPU–NPU Inference on MCUs” accepted, DATE '27</a></li>
+      <li><b class="date">2026.09.19</b><a href="publications.html">“SubSan: Efficient Memory Error Detection via Subtraction Checks” accepted, ATC '26</a></li>
+      <li><b class="date">2026.09.15</b><a href="publications.html">“Hardware-assisted Isolation of Rust from Unsafe Languages on ARM” accepted, C&amp;S</a></li>
     </ul>
-    <p class="more"><a href="news.html">전체 소식</a></p>
+    <p class="more"><a href="news.html">All news</a></p>
   </section>
 
   <section>
-    <h2>연구 분야</h2>
+    <h2>Research</h2>
     <div class="topics">
-      <div><h3><a href="research.html#memory-safety">Memory Safety</a></h3><p>메모리 오류를 찾아내고, 이를 악용한 제어흐름 탈취를 적은 부담으로 막습니다.</p></div>
-      <div><h3><a href="research.html#in-process-isolation">In-Process Isolation</a></h3><p>한 프로세스 안에서 신뢰할 수 없는 코드와 안전하지 않은 코드를 나누어 피해가 번지지 않게 합니다.</p></div>
-      <div><h3><a href="research.html#physical-ai-security">Physical AI Security</a></h3><p>로봇과 기기에서 직접 실행되는 AI를 모델 추론부터 통신까지 보호합니다.</p></div>
-      <div><h3><a href="research.html#secure-processor-architecture">Secure Processor Architecture</a></h3><p>필요한 보안 기능을 RISC-V에 직접 설계하고 FPGA에서 검증합니다.</p></div>
+      <div><h3><a href="research.html#memory-safety">Memory Safety</a></h3><p>We detect memory errors and stop the control-flow hijacking they enable, at low cost.</p></div>
+      <div><h3><a href="research.html#in-process-isolation">In-Process Isolation</a></h3><p>We separate untrusted and unsafe code within a single process so that damage does not spread.</p></div>
+      <div><h3><a href="research.html#physical-ai-security">Physical AI Security</a></h3><p>We protect AI running directly on robots and devices, from model inference to communication.</p></div>
+      <div><h3><a href="research.html#secure-processor-architecture">Secure Processor Architecture</a></h3><p>We design new security features for RISC-V and validate them on FPGAs.</p></div>
     </div>
   </section>
 
   <section class="recent-papers">
-    <h2>최근 학회 논문</h2>
+    <h2>Recent conference papers</h2>
     <ul class="rows">
       <li><b>DATE '27</b><a href="publications.html#pub-001">TEMPO: Compiler-Synthesized Spatial–Temporal Protection for CPU–NPU Inference on MCUs</a></li>
       <li><b>ATC '26</b><a href="publications.html#pub-003">SubSan: Efficient Memory Error Detection via Subtraction Checks</a></li>
@@ -61,21 +64,21 @@
       <li><b>ACSAC '25</b><a href="publications.html#pub-011">SMORE: Practical Redzone-Based Stack Memory Error Detection Mechanism for Embedded Systems</a></li>
       <li><b>ACSAC '25</b><a href="publications.html#pub-012">ELK: Effective Lock-and-Key Technique for Temporal Memory Safety on Embedded Devices in ARMv8-M</a></li>
     </ul>
-    <p class="more hero-kpi"><a href="publications.html">전체 목록</a> (국제 논문 <span class="n">47</span>편, 국내 논문 <span class="n">67</span>편, 특허 <span class="n">28</span>건)</p>
+    <p class="more hero-kpi"><a href="publications.html">All publications</a> (<span class="n">47</span> international papers, <span class="n">67</span> domestic papers, <span class="n">28</span> patents)</p>
   </section>
 </main>
 
 <dialog class="recruit-modal" id="recruit-modal" aria-labelledby="recruit-modal-title">
   <div class="panel">
-    <div class="poster"><img src="assets/recruit-2026.png" alt="2026학년도 전기 부산대학교 융합보안대학원 신입생 모집 포스터"/></div>
+    <div class="poster"><img src="assets/recruit-2026.png" alt="Admissions poster for the PNU Graduate School of Convergence Security, 2026 (in Korean)"/></div>
     <div class="body">
-      <button class="close" id="recruit-close" type="button">닫기</button>
-      <h2 id="recruit-modal-title">대학원생, 학부연구생 처우 안내</h2>
-      <h3>혜택</h3>
-      <p>매월 연구 장학금 및 생활 보조금 지원 (학부연구생, 석사, 박사 모두 대상)</p>
-      <p>개인 PC를 비롯한 연구 기자재 제공</p>
-      <h3>문의</h3>
-      <p>학부연구생이나 대학원 진학에 관심 있으신 분들의 많은 연락 바랍니다.</p>
+      <button class="close" id="recruit-close" type="button">Close</button>
+      <h2 id="recruit-modal-title">Join CSLAB</h2>
+      <h3>Benefits</h3>
+      <p>Monthly research scholarship and living stipend for undergraduate, M.S., and Ph.D. researchers</p>
+      <p>Personal PC and other research equipment</p>
+      <h3>Contact</h3>
+      <p>If you are interested in undergraduate research or graduate study with us, please get in touch.</p>
       <p>051-510-2874<br/><a class="js-email" data-u="CSLAB" data-d="pnucslab.com"></a></p>
     </div>
   </div>
@@ -96,7 +99,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pick';
-      b.setAttribute('aria-label', `${i + 1}번 사진 보기: ${slide.dataset.caption}`);
+      b.setAttribute('aria-label', `Show photo ${i + 1}: ${slide.dataset.caption}`);
       b.addEventListener('click', () => { show(i); if (timer) play(); });
       return b;
     });
@@ -119,12 +122,12 @@
     function play(){
       clearInterval(timer);
       timer = setInterval(() => show((now + 1) % slides.length), 6000);
-      toggle.textContent = '멈춤';
+      toggle.textContent = 'Pause';
     }
     function stop(){
       clearInterval(timer);
       timer = 0;
-      toggle.textContent = '재생';
+      toggle.textContent = 'Play';
     }
     show(0);
     matchMedia('(prefers-reduced-motion: reduce)').matches ? stop() : play();

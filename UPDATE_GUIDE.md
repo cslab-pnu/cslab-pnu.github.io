@@ -14,8 +14,9 @@
 | `projects.html` | 수행 중·완료 과제, 기관 역할과 기간 (메뉴에는 없음) |
 | `photos.html` | 연도별 사진 갤러리 |
 
-- 모든 페이지가 `assets/site.css`와 `assets/chrome.js`를 사용하고, 공통 헤더(왼쪽 검은 면)·푸터를 `#site-header`, `#site-footer`에 주입합니다.
+- 모든 페이지가 `assets/site.css`와 `assets/chrome.js`를 사용하고, 공통 헤더(위쪽 검은 띠)·푸터를 `#site-header`, `#site-footer`에 주입합니다.
 - 라이트 테마만 있습니다.
+- 화면 글은 영문입니다. 한글 논문·특허의 서지, 수상·장학금 이름, 과제명은 번역하지 않고 `lang="ko"`를 붙입니다.
 - 메뉴는 `assets/chrome.js`의 `nav` 배열에서 바꿉니다.
 - `index_light.html`은 연결되지 않은 레거시 변형입니다. 30MB급 standalone HTML 4개는 오프라인 스냅샷으로 일상적인 갱신 대상이 아닙니다. 전체 파일을 무분별하게 읽거나 검색하지 않습니다.
 
@@ -65,11 +66,11 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 </article>
 ```
 
-국내 논문도 같은 구조에 `data-cat="dom"`, 해당 `data-sub`, 종류 배지와 한글 저자 목록을 사용합니다.
+국내 논문도 같은 구조에 `data-cat="dom"`, 해당 `data-sub`, 종류 배지(Conference / Journal / Magazine)와 한글 저자 목록을 사용합니다. 특허 배지는 KR filed / KR granted / PCT filed / SG filed / SG granted입니다. 배지 글자는 `GROUPS`의 라벨과 정확히 같아야 집계됩니다.
 
 ```html
-<div class="pbadges"><strong class="pabbr">약칭 'YY</strong><span class="pb d-conf">학술대회</span></div>
-<div class="pauthors"><u>저자1</u>, <u>저자2</u>, <u class="corr">권동현*</u></div>
+<div class="pbadges"><strong class="pabbr">약칭 'YY</strong><span class="pb d-conf">Conference</span></div>
+<div class="pauthors" lang="ko"><u>저자1</u>, <u>저자2</u>, <u class="corr">권동현*</u></div>
 <div class="pmeta"><span>학술대회명 (약칭) · 2026.11.05 · pp. 19–21</span></div>
 ```
 
@@ -111,14 +112,15 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 <a class="news-row" href="publications.html" target="_blank" rel="noopener" data-tag="paper">
   <span class="date">2026.09.19</span>
   <span class="badge paper">ATC '26</span>
-  <span class="title">“검증된 정확한 논문 제목” 채택</span>
+  <span class="title">“검증된 정확한 논문 제목” accepted</span>
   <span class="arr">→</span>
 </a>
 ```
 
 - data-tag와 배지 종류는 paper / award / notice입니다. 특허·과제·장학 등은 notice입니다. 논문 배지에는 SCIE·KCI 같은 등재 구분이 아니라 학회·저널 약칭(`TECS '26`)을 씁니다.
+- 문구: 논문은 `“제목” accepted` / `published`, 특허는 `“한글 명칭” filed (KR)` / `granted (KR)`, 수상·장학은 `영문 이름 — <span lang="ko">한글 상 이름</span>`으로 씁니다. 배지는 Award / Patent / Grant / Scholarship입니다.
 - 링크가 없으면 `<div class="news-row no-link" data-tag="...">`를 사용하고 이동 화살표를 넣지 않습니다.
-- 연도 헤더의 `N건`을 실제 행 수와 맞춥니다.
+- 연도 헤더의 `N items`을 실제 행 수와 맞춥니다.
 - 날짜는 사건 발생일입니다. 채택일·출판일·발표일을 혼동하지 않습니다.
 - `#latest-news-date`는 “최근 소식” 날짜입니다. 정적 텍스트와 datetime을 최신 뉴스에 맞추고, 스크립트도 전체 행의 가장 최근 날짜를 계산합니다. 사이트 편집일로 덮어쓰지 않습니다.
 - 메인 노출 소식은 `index.html`의 `.hero-news .hn-list`에 최근 5건을 별도 요약합니다. 전체 기록과 제목·날짜가 일치해야 합니다.
@@ -140,7 +142,7 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 
 ```html
 <div class="row">
-  <span class="yr">2027.02</span><span class="who">홍길동</span>
+  <span class="yr">2027.02</span><span class="who">Gildong Hong <span class="ko" lang="ko">홍길동</span></span>
   <span class="deg">M.S.</span><span class="now">확인된 현재 소속</span>
 </div>
 ```

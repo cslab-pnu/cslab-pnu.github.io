@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -21,16 +21,16 @@
 <article class="topic" id="memory-safety">
   <div class="topic-main">
     <h2>Memory Safety</h2>
-    <p class="lede">메모리 오류를 찾아내고, 이를 악용한 제어흐름 탈취를 적은 부담으로 막습니다.</p>
+    <p class="lede">We detect memory errors and stop the control-flow hijacking they enable, at low cost.</p>
     <figure>
-      <div class="frame"><img src="assets/research/subsan.png" width="1400" height="686" alt="SubSan의 전체 구조. 포인터 태그와 객체 상한을 메타데이터에 함께 저장하고 뺄셈 한 번으로 메모리 오류를 검사한다"/></div>
-      <figcaption>SubSan의 전체 구조</figcaption>
+      <div class="frame"><img src="assets/research/subsan.png" width="1400" height="686" alt="Overview of SubSan. Metadata stores the pointer tag and the object upper bound together, and a single subtraction checks for memory errors"/></div>
+      <figcaption>Overview of SubSan</figcaption>
     </figure>
   </div>
   <div class="subtopics">
     <section class="subtopic">
       <h3>Embedded Memory Protection</h3>
-      <p>자원이 적은 ARM Cortex-M급 기기에서 스택과 힙의 공간적, 시간적 메모리 오류를 막습니다.</p>
+      <p>Prevents spatial and temporal memory errors on the stack and heap of resource-constrained ARM Cortex-M devices.</p>
       <ul class="pubs">
         <li><span class="venue">ACSAC '25</span><a href="https://doi.org/10.1109/ACSAC67867.2025.00029" target="_blank" rel="noopener">SMORE</a></li>
         <li><span class="venue">ACSAC '25</span><a href="https://doi.org/10.1109/ACSAC67867.2025.00030" target="_blank" rel="noopener">ELK</a></li>
@@ -39,14 +39,14 @@
     </section>
     <section class="subtopic">
       <h3>Memory Error Detection</h3>
-      <p>개발과 시험 단계에서 메모리 오류를 찾아내는 sanitizer의 검사 비용을 줄입니다.</p>
+      <p>Reduces the checking cost of sanitizers that find memory errors during development and testing.</p>
       <ul class="pubs">
         <li><span class="venue">ATC '26</span><a href="https://doi.org/10.1145/3828523.3857103" target="_blank" rel="noopener">SubSan</a></li>
       </ul>
     </section>
     <section class="subtopic">
       <h3>Control-Flow Integrity</h3>
-      <p>공격자가 프로그램의 실행 흐름을 바꾸지 못하도록 TrustZone-M 환경의 제어흐름을 보호합니다.</p>
+      <p>Protects control flow in TrustZone-M systems so that attackers cannot redirect program execution.</p>
       <ul class="pubs">
         <li><span class="venue">Security '26</span><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/gu-yunju" target="_blank" rel="noopener">XCFI</a></li>
       </ul>
@@ -57,16 +57,16 @@
 <article class="topic" id="in-process-isolation">
   <div class="topic-main">
     <h2>In-Process Isolation</h2>
-    <p class="lede">한 프로세스 안에서 신뢰할 수 없는 코드와 안전하지 않은 코드를 나누어 피해가 번지지 않게 합니다.</p>
+    <p class="lede">We separate untrusted and unsafe code within a single process so that damage does not spread.</p>
     <figure>
-      <div class="frame"><img src="assets/research/walnut.png" width="1400" height="773" alt="Walnut의 메모리 배치. 안전한 Rust 객체는 memory #0에, unsafe Rust와 C/C++ 객체는 memory #n에 나누어 둔다"/></div>
-      <figcaption>Mind the Gap(Walnut)의 메모리 격리 구조</figcaption>
+      <div class="frame"><img src="assets/research/walnut.png" width="1400" height="773" alt="Memory layout of Walnut. Safe Rust objects are placed in memory #0; unsafe Rust and C/C++ objects are placed in memory #n"/></div>
+      <figcaption>Memory isolation in Mind the Gap (Walnut)</figcaption>
     </figure>
   </div>
   <div class="subtopics">
     <section class="subtopic">
       <h3>WebAssembly Runtime Security</h3>
-      <p>WebAssembly 프로그램과 런타임의 메모리를 나누어 보호하고, JIT 컴파일된 코드의 변조를 막습니다.</p>
+      <p>Partitions the memory of WebAssembly programs and runtimes, and prevents tampering with JIT-compiled code.</p>
       <ul class="pubs">
         <li><span class="venue">ACSAC '26</span><span>WallaVy</span></li>
         <li><span class="venue">Access '26</span><a href="https://doi.org/10.1109/ACCESS.2025.3650447" target="_blank" rel="noopener">WARD</a></li>
@@ -75,7 +75,7 @@
     </section>
     <section class="subtopic">
       <h3>Rust Isolation</h3>
-      <p>안전한 Rust 코드가 함께 실행되는 unsafe 코드나 다른 언어의 메모리 오류에 영향받지 않게 합니다.</p>
+      <p>Keeps safe Rust unaffected by memory errors in unsafe code or other languages running alongside it.</p>
       <ul class="pubs">
         <li><span class="venue">ESORICS '26</span><a href="https://doi.org/10.1007/978-3-032-38692-2_34" target="_blank" rel="noopener">Mind the Gap</a></li>
         <li><span class="venue">C&amp;S '27</span><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167404826003500" target="_blank" rel="noopener">Hardware-assisted Isolation of Rust</a></li>
@@ -87,30 +87,30 @@
 <article class="topic" id="physical-ai-security">
   <div class="topic-main">
     <h2>Physical AI Security</h2>
-    <p class="lede">로봇과 기기에서 직접 실행되는 AI를 모델 추론부터 통신까지 보호합니다.</p>
+    <p class="lede">We protect AI running directly on robots and devices, from model inference to communication.</p>
     <figure>
-      <div class="frame"><img src="assets/research/tzpy.png" width="1400" height="659" alt="TzPy의 전체 구조. TrustZone 보안 영역 안에서 Python 코드를 실행하고 주변장치 접근을 통제한다"/></div>
-      <figcaption>TzPy의 전체 구조</figcaption>
+      <div class="frame"><img src="assets/research/tzpy.png" width="1400" height="659" alt="Overview of TzPy. Python code runs inside the TrustZone secure world, with controlled access to peripherals"/></div>
+      <figcaption>Overview of TzPy</figcaption>
     </figure>
   </div>
   <div class="subtopics">
     <section class="subtopic">
       <h3>On-Device AI Protection</h3>
-      <p>마이크로컨트롤러에서 CPU와 NPU가 함께 수행하는 추론 과정을 컴파일러 기술로 보호합니다.</p>
+      <p>Uses compiler techniques to protect inference shared between the CPU and NPU on microcontrollers.</p>
       <ul class="pubs">
         <li><span class="venue">DATE '27</span><span>TEMPO</span></li>
       </ul>
     </section>
     <section class="subtopic">
       <h3>Trusted Execution Environments</h3>
-      <p>TrustZone 안에서 응용 코드를 실행해 운영체제가 공격받아도 코드와 데이터를 지킵니다.</p>
+      <p>Runs application code inside TrustZone, protecting code and data even if the operating system is compromised.</p>
       <ul class="pubs">
         <li><span class="venue">TECS '26</span><a href="https://doi.org/10.1145/3817117" target="_blank" rel="noopener">TzPy</a></li>
       </ul>
     </section>
     <section class="subtopic">
       <h3>Robot System Security</h3>
-      <p>ROS 2와 micro-ROS 로봇의 구성 요소를 격리하고, 통신 상대를 검증하고, 이상 동작을 찾아냅니다.</p>
+      <p>Isolates components of ROS 2 and micro-ROS robots, verifies communication peers, and detects anomalous behavior.</p>
       <ul class="pubs">
         <li><span class="venue">T-ASE '25</span><a href="https://doi.org/10.1109/TASE.2024.3525050" target="_blank" rel="noopener">ROSec</a></li>
         <li><span class="venue">Access '26</span><a href="https://doi.org/10.1109/ACCESS.2026.3655366" target="_blank" rel="noopener">SERA</a></li>
@@ -123,16 +123,16 @@
 <article class="topic" id="secure-processor-architecture">
   <div class="topic-main">
     <h2>Secure Processor Architecture</h2>
-    <p class="lede">필요한 보안 기능을 RISC-V에 직접 설계하고 FPGA에서 검증합니다.</p>
+    <p class="lede">We design new security features for RISC-V and validate them on FPGAs.</p>
     <figure>
-      <div class="frame"><img src="assets/research/worldclave.png" width="1600" height="746" alt="WorldClave의 전체 구조. RISC-V WorldGuard 하드웨어 위에서 보안 모니터가 각 ROS 2 노드와 장치를 분리한다"/></div>
-      <figcaption>WorldClave의 전체 구조</figcaption>
+      <div class="frame"><img src="assets/research/worldclave.png" width="1600" height="746" alt="Overview of WorldClave. On RISC-V WorldGuard hardware, a security monitor separates ROS 2 nodes and devices"/></div>
+      <figcaption>Overview of WorldClave</figcaption>
     </figure>
   </div>
   <div class="subtopics">
     <section class="subtopic">
       <h3>RISC-V Security Extensions</h3>
-      <p>RISC-V 명령어 집합을 확장해 프로세스 안의 메모리를 하드웨어로 격리합니다.</p>
+      <p>Extends the RISC-V instruction set to isolate memory within a process in hardware.</p>
       <ul class="pubs">
         <li><span class="venue">C&amp;S '26</span><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167404825005012" target="_blank" rel="noopener">Beyond Address Spaces</a></li>
         <li><span class="venue">ICCAD '20</span><a href="https://dl.acm.org/doi/abs/10.1145/3400302.3415727" target="_blank" rel="noopener">RIMI</a></li>
@@ -140,7 +140,7 @@
     </section>
     <section class="subtopic">
       <h3>FPGA Security Prototyping</h3>
-      <p>설계한 보안 기능을 FPGA에 올려 실제로 동작하는지 확인합니다.</p>
+      <p>Implements our security designs on FPGAs to confirm that they work in practice.</p>
       <ul class="pubs">
         <li><span class="venue">arXiv '26</span><a href="https://arxiv.org/abs/2612.00754" target="_blank" rel="noopener">WorldClave</a></li>
       </ul>
