@@ -15,6 +15,15 @@
 
 <main class="home-main">
   <h1 class="sr-only">부산대학교 컴퓨터보안연구실</h1>
+  <section class="slides" aria-label="연구실 단체사진">
+    <div class="frame">
+      <picture class="slide on" data-caption="2025.12.09. 호놀룰루"><source media="(max-width:640px)" srcset="assets/home/2025-12-honolulu-phone.jpg"><img src="assets/home/2025-12-honolulu-wide.jpg" alt="호놀룰루 바닷가에서 찍은 연구실 단체사진" fetchpriority="high"></picture>
+      <picture class="slide" data-caption="2026.11.15–18. 홍콩, ATC 2026" aria-hidden="true"><source media="(max-width:640px)" srcset="assets/home/2026-11-hong-kong-phone.jpg"><img src="assets/home/2026-11-hong-kong-wide.jpg" alt="홍콩에서 찍은 연구실 단체사진"></picture>
+      <picture class="slide" data-caption="2025.04.04. 부산" aria-hidden="true"><source media="(max-width:640px)" srcset="assets/home/2025-04-busan-phone.jpg"><img src="assets/home/2025-04-busan-wide.jpg" alt="벚꽃 아래에서 찍은 연구실 단체사진"></picture>
+    </div>
+    <div class="bar"><span class="caption">2025.12.09. 호놀룰루</span><div class="ctl" hidden></div></div>
+  </section>
+
   <p class="lede">컴퓨팅 시스템에 존재하는 다양한 위협으로부터 시스템을 보호하는 연구를 합니다. 컴퓨터 아키텍처, 컴파일러, 운영체제를 바탕으로 웹, 온디바이스 AI, 로봇, 사물인터넷까지 다룹니다.</p>
 
   <button class="recruit" id="recruit-open" type="button"><strong>2026 대학원생, 학부연구생을 모집합니다.</strong> 연구 장학금과 생활 보조금, 개인 PC를 지원합니다. <span>자세히 보기</span></button>
@@ -75,6 +84,52 @@
 <div id="site-footer"></div>
 <script src="assets/chrome.js"></script>
 <script>
+  // 메인 단체사진: 6초마다 다음 사진으로 넘어갑니다. 사진을 더하거나 빼려면 .slide만 고치면 됩니다.
+  (function(){
+    const box = document.querySelector('.slides');
+    const slides = [...box.querySelectorAll('.slide')];
+    const caption = box.querySelector('.caption');
+    const ctl = box.querySelector('.ctl');
+    let now = 0, timer = 0;
+
+    const picks = slides.map((slide, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pick';
+      b.setAttribute('aria-label', `${i + 1}번 사진 보기: ${slide.dataset.caption}`);
+      b.addEventListener('click', () => { show(i); if (timer) play(); });
+      return b;
+    });
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'toggle';
+    toggle.addEventListener('click', () => timer ? stop() : play());
+    ctl.append(...picks, toggle);
+    ctl.hidden = false;
+
+    function show(n){
+      now = n;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('on', i === n);
+        slide.setAttribute('aria-hidden', String(i !== n));
+        picks[i].setAttribute('aria-pressed', String(i === n));
+      });
+      caption.textContent = slides[n].dataset.caption;
+    }
+    function play(){
+      clearInterval(timer);
+      timer = setInterval(() => show((now + 1) % slides.length), 6000);
+      toggle.textContent = '멈춤';
+    }
+    function stop(){
+      clearInterval(timer);
+      timer = 0;
+      toggle.textContent = '재생';
+    }
+    show(0);
+    matchMedia('(prefers-reduced-motion: reduce)').matches ? stop() : play();
+  })();
+
   // 모집 안내 창. 다른 페이지에서는 index.html#recruit-open으로 엽니다.
   (function(){
     const modal = document.getElementById('recruit-modal');

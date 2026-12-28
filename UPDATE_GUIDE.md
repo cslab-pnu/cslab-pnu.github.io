@@ -124,6 +124,11 @@ ID는 자동 생성되지 않습니다. 접두사별 실제 최대 번호를 확
 - 메인 노출 소식은 `index.html`의 `.hero-news .hn-list`에 최근 5건을 별도 요약합니다. 전체 기록과 제목·날짜가 일치해야 합니다.
 - 국제 학술대회 논문이 채택되면 `index.html`의 `.recent-papers`에도 추가하고 `publications.html#논문id`로 연결합니다.
 
+### 2.1 메인 단체사진
+
+- `index.html`의 `.slides`에서 `.slide` 순서대로 6초마다 바뀝니다. 날짜와 장소는 `data-caption`, 사진 설명은 `alt`에 적습니다. 첫 사진의 `data-caption`은 `.caption` 초기 문구와 같게 둡니다.
+- 사진은 `assets/home/`에 두 벌씩 둡니다. `-wide.jpg`는 2048:940 비율(너비 1440px 이상), `-phone.jpg`는 4:3 비율(너비 1080px)입니다. 얼굴이 잘리지 않는지 확인합니다.
+
 ## 3. 멤버 합류·진학·졸업
 
 1. `members.html`의 해당 `.role-band` 다음 `.member-grid`에 `.mcard`를 추가하거나 이동합니다.

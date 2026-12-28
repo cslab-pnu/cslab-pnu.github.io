@@ -40,6 +40,7 @@ python3 -m http.server 8000
 
 ## 자원과 보존 대상
 
+- `assets/home/`: 메인 단체사진. 교체 방법은 UPDATE_GUIDE.md 2.1을 따릅니다.
 - `assets/researchers/<한글이름>.jpg`: 멤버 사진.
 - `assets/cv/kwon-cv.pdf`: 교수 CV. HTML 서지 형식 변경만으로 덮어쓰지 않습니다.
 - `uploads/`: 원본 모음. 화면이 실제 참조하는 것은 주로 assets입니다.
